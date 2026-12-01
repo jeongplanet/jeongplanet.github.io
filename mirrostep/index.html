@@ -148,10 +148,32 @@ header.scrolled{border-bottom-color:var(--line)}
 .final:before{content:"";position:absolute;left:50%;top:50%;width:60vw;max-width:700px;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(155,107,255,.28),transparent);z-index:-1}
 @media (max-width:820px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:14px 6px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* 21st: Beams Background (kokonutd) */
+#beams{position:fixed;inset:0;z-index:-2;pointer-events:none;filter:blur(15px);opacity:.9}
+/* 21st: Glowing Effect (manuarora700), brand colours */
+.card{--start:0;--active:0;--spread:40}
+.card>.edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.card>.edge:after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;border:2px solid transparent;
+ background:radial-gradient(circle,#5ef2e6 10%,#5ef2e600 20%),radial-gradient(circle at 40% 40%,#9b6bff 5%,#9b6bff00 15%),radial-gradient(circle at 60% 60%,#ff5d6c 10%,#ff5d6c00 20%),
+  repeating-conic-gradient(from 236.84deg at 50% 50%,#5ef2e6 0%,#9b6bff 5%,#ff5d6c 10%,#a7c8ff 15%,#5ef2e6 20%);background-attachment:fixed;
+ opacity:var(--active);transition:opacity .3s;
+ -webkit-mask:linear-gradient(#0000,#0000) padding-box,conic-gradient(from calc((var(--start) - var(--spread))*1deg),#0000 0deg,#fff,#0000 calc(var(--spread)*2deg)) border-box;
+ -webkit-mask-composite:source-in;mask:linear-gradient(#0000,#0000) padding-box,conic-gradient(from calc((var(--start) - var(--spread))*1deg),#0000 0deg,#fff,#0000 calc(var(--spread)*2deg)) border-box;mask-composite:intersect}
+/* 21st: Phone Scroll Hero (ruixen.ui) */
+.psh{position:relative;height:190vh}
+.psh .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1200px;overflow:hidden}
+.psh h2{position:relative;z-index:1;font-size:clamp(32px,5.4vw,62px)}
+.psh .lead{position:relative;z-index:1}
+.psh .dev{position:relative;z-index:2;margin-top:28px;width:min(300px,62vw);transform-origin:50% 100%;will-change:transform}
+.psh .dev .ph{max-width:none;aspect-ratio:9/19.5;position:relative}
+.psh .dev .ph:before{content:"";position:absolute;left:50%;top:18px;width:78px;height:22px;border-radius:999px;background:#000;transform:translateX(-50%);z-index:2}
+.psh .dev .ph img{object-position:50% 0}
+@media (prefers-reduced-motion:reduce){#beams{display:none}.psh{height:auto}.psh .stick{position:static;height:auto;padding:72px 0}.psh .dev{transform:none!important}}
 </style>
 </head>
 <body>
-<div class="glow"></div><div class="aurora"><i></i><i></i><i></i></div><div class="gridbg"></div>
+<div class="glow"></div><canvas id="beams"></canvas><div class="aurora"><i></i><i></i><i></i></div><div class="gridbg"></div>
 <header>
  <nav class="wrap">
   <a class="logo" href="#"><img src="assets/icon.png" alt="">Mirrostep</a>
@@ -186,6 +208,14 @@ header.scrolled{border-bottom-color:var(--line)}
  <div class="card stat"><b class="g" data-count="100" data-suffix="%">0</b><span data-t="st3"></span></div>
 </div>
 <div class="marquee"><div class="track" id="mq"></div></div>
+
+<section class="psh" id="showcase">
+ <div class="stick">
+  <h2><span data-t="pshA"></span><br><span class="g" data-t="pshB"></span></h2>
+  <p class="lead" data-t="pshL"></p>
+  <div class="dev"><div class="ph"><img data-img="2" alt=""></div></div>
+ </div>
+</section>
 
 <section id="how">
  <div class="wrap">
@@ -238,7 +268,7 @@ header.scrolled{border-bottom-color:var(--line)}
 <script>
 const T={
 ko:{h1a:'AI가 내 춤을',h1b:'원본과 비교해요',sub:'유튜브 안무와 내 춤을 나란히 놓고, 관절 33곳을 프레임마다 맞춰 봐요. 틀린 동작과 박자, 고칠 방법까지 바로 알려 줘요.',
- appstore:'App Store에서 받기',eyebrow:'AI 자세 분석 · 온디바이스',st1:'관절을 프레임마다 비교',st2:'단계면 바로 결과',st3:'휴대폰 안에서만 분석',mq:['유튜브 안무','관절 33곳 분석','틀린 곳 다시 보기','거울 모드','느리게 반복','단체 안무 센터 따라가기','점수 그래프','구간 자르기'],android:'Android 곧 출시',score:'내 점수',chip:'무릎 더 굽히세요',
+ appstore:'App Store에서 받기',eyebrow:'AI 자세 분석 · 온디바이스',pshA:'원본과 내 춤,',pshB:'한 화면에 나란히',pshL:'관절 하나하나 어긋난 곳을 빨간 점으로 짚어 줘요',st1:'관절을 프레임마다 비교',st2:'단계면 바로 결과',st3:'휴대폰 안에서만 분석',mq:['유튜브 안무','관절 33곳 분석','틀린 곳 다시 보기','거울 모드','느리게 반복','단체 안무 센터 따라가기','점수 그래프','구간 자르기'],android:'Android 곧 출시',score:'내 점수',chip:'무릎 더 굽히세요',
  howT:'3단계면 끝',howL:'찾고, 찍고, 바로 비교해요',
  s1:'유튜브에서 안무 고르기',s1d:'따라 할 안무를 검색해서 고르면 앱이 재생하며 원본으로 녹화해요. 갤러리 영상도 돼요.',
  s2:'내 춤 찍거나 불러오기',s2d:'같은 구간을 춘 내 영상을 찍거나 불러와요. 필요한 부분만 잘라서 비교할 수 있어요.',
@@ -260,7 +290,7 @@ ko:{h1a:'AI가 내 춤을',h1b:'원본과 비교해요',sub:'유튜브 안무와
  endA:'오늘 연습,',endB:'원본과 나란히',privacy:'개인정보 처리방침',contact:'문의하기',
  title:'Mirrostep - AI 커버댄스 연습'},
 en:{h1a:'AI compares your dance',h1b:'with the original',sub:'Put any YouTube choreography and your own take side by side. 33 joints are matched frame by frame, and you see exactly which move, beat and angle to fix.',
- appstore:'Download on the App Store',eyebrow:'AI pose analysis · on-device',st1:'joints compared every frame',st2:'steps to your result',st3:'analyzed on your phone',mq:['YouTube choreography','33-joint analysis','Replay your misses','Mirror mode','Slow loops','Follow the center in group dances','Score chart','Trim any section'],android:'Android coming soon',score:'Your score',chip:'Bend your knee more',
+ appstore:'Download on the App Store',eyebrow:'AI pose analysis · on-device',pshA:'The original and you,',pshB:'side by side',pshL:'Every off joint gets a red dot',st1:'joints compared every frame',st2:'steps to your result',st3:'analyzed on your phone',mq:['YouTube choreography','33-joint analysis','Replay your misses','Mirror mode','Slow loops','Follow the center in group dances','Score chart','Trim any section'],android:'Android coming soon',score:'Your score',chip:'Bend your knee more',
  howT:'Three easy steps',howL:'Find it, film it, compare',
  s1:'Pick a dance on YouTube',s1d:'Search the choreography and the app records it as you play it. Videos from your gallery work too.',
  s2:'Film or load your take',s2d:'Record yourself dancing the same part, or load a video. Trim it to just the section you want.',
@@ -282,7 +312,7 @@ en:{h1a:'AI compares your dance',h1b:'with the original',sub:'Put any YouTube ch
  endA:'Practice today,',endB:'side by side with the original',privacy:'Privacy policy',contact:'Contact',
  title:'Mirrostep - AI cover dance practice'},
 ja:{h1a:'AIがあなたのダンスを',h1b:'お手本と比較',sub:'YouTubeの振付と自分のダンスを並べて、33か所の関節をフレームごとにチェック。ズレた動きやリズム、直し方まですぐにわかります。',
- appstore:'App Storeでダウンロード',eyebrow:'AI姿勢分析 · オンデバイス',st1:'関節をフレームごとに比較',st2:'ステップですぐ結果',st3:'スマホの中だけで分析',mq:['YouTubeの振付','33か所の関節分析','ミスを見直す','ミラーモード','スローリピート','グループのセンターを追う','スコアグラフ','区間カット'],android:'Android版は近日公開',score:'スコア',chip:'膝をもっと曲げて',
+ appstore:'App Storeでダウンロード',eyebrow:'AI姿勢分析 · オンデバイス',pshA:'お手本とあなたを',pshB:'ひとつの画面で',pshL:'ズレた関節をひとつずつ赤い点で表示',st1:'関節をフレームごとに比較',st2:'ステップですぐ結果',st3:'スマホの中だけで分析',mq:['YouTubeの振付','33か所の関節分析','ミスを見直す','ミラーモード','スローリピート','グループのセンターを追う','スコアグラフ','区間カット'],android:'Android版は近日公開',score:'スコア',chip:'膝をもっと曲げて',
  howT:'3ステップで完了',howL:'探して、撮って、すぐ比較',
  s1:'YouTubeで振付を選ぶ',s1d:'振付を検索して選ぶと、アプリが再生しながらお手本として録画します。ギャラリーの動画もOK。',
  s2:'自分のダンスを撮る・読み込む',s2d:'同じ部分を踊った動画を撮るか読み込みます。必要な部分だけ切り出して比較できます。',
@@ -316,6 +346,28 @@ let l=new URLSearchParams(location.search).get('lang');
 try{l=l||localStorage.getItem('lang')}catch(_){}
 l=l||((navigator.language||'ko').slice(0,2));
 set(T[l]?l:'en');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 21st Beams Background, ported to vanilla canvas (brand hues 170-280)
+(()=>{const c=document.getElementById('beams');if(still||!c.getContext)return;const x=c.getContext('2d');let W,H,B=[];
+ const mk=()=>({x:Math.random()*W*1.5-W*.25,y:Math.random()*H*1.5-H*.25,w:30+Math.random()*60,len:H*2.5,a:-35+Math.random()*10,sp:.4+Math.random()*.8,o:.10+Math.random()*.12,hue:170+Math.random()*110,p:Math.random()*6.28,ps:.02+Math.random()*.03});
+ const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);B=Array.from({length:24},mk)};
+ size();addEventListener('resize',size);
+ const draw=()=>{x.clearRect(0,0,W,H);x.filter='blur(35px)';B.forEach((b,i)=>{b.y-=b.sp;b.p+=b.ps;if(b.y+b.len<-100){const col=i%3,sp=W/3;b.y=H+100;b.x=col*sp+sp/2+(Math.random()-.5)*sp*.5;b.w=100+Math.random()*100;b.hue=170+(i*110)/B.length}
+  x.save();x.translate(b.x,b.y);x.rotate(b.a*Math.PI/180);const o=b.o*(.8+Math.sin(b.p)*.2),g=x.createLinearGradient(0,0,0,b.len);
+  [[0,0],[.1,.5],[.4,1],[.6,1],[.9,.5],[1,0]].forEach(([s,m])=>g.addColorStop(s,`hsla(${b.hue},85%,65%,${o*m})`));x.fillStyle=g;x.fillRect(-b.w/2,0,b.w,b.len);x.restore()});
+  requestAnimationFrame(draw)};draw()})();
+// 21st Glowing Effect, ported: the border glow follows the pointer angle around each card
+document.querySelectorAll('.card').forEach(c=>{const e=document.createElement('div');e.className='edge';c.appendChild(e)});
+const glow=(mx,my)=>document.querySelectorAll('.card').forEach(c=>{const r=c.getBoundingClientRect(),px=64;
+ const on=mx>r.left-px&&mx<r.right+px&&my>r.top-px&&my<r.bottom+px;c.style.setProperty('--active',on?1:0);if(!on)return;
+ const cx=r.left+r.width/2,cy=r.top+r.height/2,t=Math.atan2(my-cy,mx-cx)*180/Math.PI+90,cur=parseFloat(c.style.getPropertyValue('--start'))||0;
+ c.style.setProperty('--start',cur+((t-cur+540)%360-180))});
+if(!still)document.body.addEventListener('pointermove',e=>glow(e.clientX,e.clientY),{passive:true});
+// 21st Phone Scroll Hero, ported: phone starts tilted back and flattens/climbs as the section scrolls
+(()=>{const s=document.getElementById('showcase'),d=s.querySelector('.dev');if(still)return;
+ const up=()=>{const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));
+  d.style.transform=`translateY(${(1-p)*18}%) rotateX(${22*(1-p)}deg) scale(${.92+.08*p})`};
+ up();addEventListener('scroll',()=>requestAnimationFrame(up),{passive:true})})();
 // spotlight cards
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 // sticky header border
