@@ -90,12 +90,70 @@ footer nav{padding:0;gap:18px;justify-content:flex-start}
  .feat:nth-child(even) .shot{order:0}
  section{padding:48px 0}
 }
+
+/* aurora + grid */
+.aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;filter:blur(80px);opacity:.75}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:0;background:#1fd1c9;opacity:.35}
+.aurora i:nth-child(2){width:52vw;height:52vw;right:0;top:15%;background:#7b4dff;opacity:.45;animation-duration:28s}
+.aurora i:nth-child(3){width:40vw;height:40vw;left:30%;bottom:0;background:#3a2bff;opacity:.35;animation-duration:34s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}100%{transform:translate(-4vw,8vh) scale(.95)}}
+.gridbg{position:absolute;left:0;right:0;top:0;height:900px;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(rgba(160,180,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(160,180,255,.07) 1px,transparent 1px);background-size:56px 56px;
+ -webkit-mask-image:radial-gradient(60% 55% at 50% 30%,#000,transparent);mask-image:radial-gradient(60% 55% at 50% 30%,#000,transparent)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,6,26,.55);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-bottom-color:var(--line)}
+/* hero extras */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#d8dcff;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);margin-bottom:22px;position:relative;overflow:hidden}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 0 rgba(94,242,230,.7);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(94,242,230,.6)}100%{box-shadow:0 0 0 10px rgba(94,242,230,0)}}
+.eyebrow:after,.btn.main:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(155,107,255,.5)}
+.hero .g{background-size:200% auto;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% center}}
+.art img{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.badge.s{animation:float 6s ease-in-out infinite .6s}
+.badge.c{animation:float 5s ease-in-out infinite 1.2s}
+.scan{position:absolute;left:12%;right:12%;height:2px;top:20%;background:linear-gradient(90deg,transparent,var(--cy),transparent);box-shadow:0 0 18px var(--cy);animation:scan 4.5s ease-in-out infinite;opacity:.8}
+@keyframes scan{0%{top:15%;opacity:0}10%{opacity:.9}90%{opacity:.9}100%{top:82%;opacity:0}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-20px}
+.stat{text-align:center;padding:22px}
+.stat b{display:block;font-size:clamp(34px,5vw,48px);font-weight:900;line-height:1.1}
+.stat span{color:var(--dim);font-size:14px}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin-top:56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:40px;width:max-content;animation:mq 32s linear infinite}
+.track span{white-space:nowrap;font-weight:700;color:#cfd3ff;font-size:18px;display:flex;align-items:center;gap:40px}
+.track span:after{content:"✦";color:var(--vi)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* spotlight cards */
+.card{position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(94,242,230,.16),transparent 45%)}
+.card:hover{transform:translateY(-4px);border-color:rgba(94,242,230,.45)}
+.card:hover:before{opacity:1}
+.steps{position:relative}
+.feat .k{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--cy);margin-bottom:12px}
+.ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.feat:hover .ph{transform:rotate(-2deg) translateY(-6px)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.final h2{font-size:clamp(34px,6vw,60px)}
+.final{position:relative}
+.final:before{content:"";position:absolute;left:50%;top:50%;width:60vw;max-width:700px;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(155,107,255,.28),transparent);z-index:-1}
+@media (max-width:820px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:14px 6px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="glow"></div>
-<header class="wrap">
- <nav>
+<div class="glow"></div><div class="aurora"><i></i><i></i><i></i></div><div class="gridbg"></div>
+<header>
+ <nav class="wrap">
   <a class="logo" href="#"><img src="assets/icon.png" alt="">Mirrostep</a>
   <div class="langs" role="group" aria-label="Language">
    <button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="ja">日本語</button>
@@ -106,6 +164,7 @@ footer nav{padding:0;gap:18px;justify-content:flex-start}
 <main>
 <div class="wrap hero">
  <div>
+  <span class="eyebrow"><b></b><span data-t="eyebrow"></span></span>
   <h1><span data-t="h1a"></span><br><span class="g" data-t="h1b"></span></h1>
   <p data-t="sub"></p>
   <div class="cta">
@@ -115,16 +174,24 @@ footer nav{padding:0;gap:18px;justify-content:flex-start}
  </div>
  <div class="art">
   <img src="assets/hero.jpg" alt="">
+  <div class="scan"></div>
   <div class="badge s"><small data-t="score"></small><b>76</b></div>
   <div class="badge c" data-t="chip"></div>
  </div>
 </div>
 
+<div class="wrap stats rv">
+ <div class="card stat"><b class="g" data-count="33">0</b><span data-t="st1"></span></div>
+ <div class="card stat"><b class="g" data-count="3">0</b><span data-t="st2"></span></div>
+ <div class="card stat"><b class="g" data-count="100" data-suffix="%">0</b><span data-t="st3"></span></div>
+</div>
+<div class="marquee"><div class="track" id="mq"></div></div>
+
 <section id="how">
  <div class="wrap">
-  <h2 data-t="howT"></h2>
+  <h2 class="rv" data-t="howT"></h2>
   <p class="lead" data-t="howL"></p>
-  <div class="steps">
+  <div class="steps rv">
    <div class="card"><div class="num">1</div><h3 data-t="s1"></h3><p data-t="s1d"></p></div>
    <div class="card"><div class="num">2</div><h3 data-t="s2"></h3><p data-t="s2d"></p></div>
    <div class="card"><div class="num">3</div><h3 data-t="s3"></h3><p data-t="s3d"></p></div>
@@ -133,17 +200,17 @@ footer nav{padding:0;gap:18px;justify-content:flex-start}
 </section>
 
 <section id="features" class="wrap">
- <div class="feat"><div><h3 data-t="f1"></h3><p data-t="f1d"></p></div><div class="shot"><div class="ph"><img data-img="2" alt=""></div></div></div>
- <div class="feat"><div><h3 data-t="f2"></h3><p data-t="f2d"></p></div><div class="shot"><div class="ph"><img data-img="3" alt="" style="object-position:50% 62%"></div></div></div>
- <div class="feat"><div><h3 data-t="f3"></h3><p data-t="f3d"></p></div><div class="shot"><div class="ph"><img data-img="4" alt=""></div></div></div>
- <div class="feat"><div><h3 data-t="f4"></h3><p data-t="f4d"></p></div><div class="shot"><div class="ph"><img data-img="5" alt=""></div></div></div>
+ <div class="feat rv"><div><span class="k">01</span><h3 data-t="f1"></h3><p data-t="f1d"></p></div><div class="shot"><div class="ph"><img data-img="2" alt=""></div></div></div>
+ <div class="feat rv"><div><span class="k">02</span><h3 data-t="f2"></h3><p data-t="f2d"></p></div><div class="shot"><div class="ph"><img data-img="3" alt="" style="object-position:50% 62%"></div></div></div>
+ <div class="feat rv"><div><span class="k">03</span><h3 data-t="f3"></h3><p data-t="f3d"></p></div><div class="shot"><div class="ph"><img data-img="4" alt=""></div></div></div>
+ <div class="feat rv"><div><span class="k">04</span><h3 data-t="f4"></h3><p data-t="f4d"></p></div><div class="shot"><div class="ph"><img data-img="5" alt=""></div></div></div>
 </section>
 
 
 <section id="faq">
  <div class="wrap">
-  <h2 data-t="faqT"></h2>
-  <div class="faq">
+  <h2 class="rv" data-t="faqT"></h2>
+  <div class="faq rv">
    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
@@ -154,7 +221,7 @@ footer nav{padding:0;gap:18px;justify-content:flex-start}
 </section>
 
 <section class="final">
- <div class="wrap">
+ <div class="wrap rv">
   <h2><span data-t="endA"></span><br><span class="g" data-t="endB"></span></h2>
   <div class="cta"><a class="btn main" href="https://apps.apple.com/app/id6838991912" data-t="appstore"></a></div>
  </div>
@@ -171,7 +238,7 @@ footer nav{padding:0;gap:18px;justify-content:flex-start}
 <script>
 const T={
 ko:{h1a:'AI가 내 춤을',h1b:'원본과 비교해요',sub:'유튜브 안무와 내 춤을 나란히 놓고, 관절 33곳을 프레임마다 맞춰 봐요. 틀린 동작과 박자, 고칠 방법까지 바로 알려 줘요.',
- appstore:'App Store에서 받기',android:'Android 곧 출시',score:'내 점수',chip:'무릎 더 굽히세요',
+ appstore:'App Store에서 받기',eyebrow:'AI 자세 분석 · 온디바이스',st1:'관절을 프레임마다 비교',st2:'단계면 바로 결과',st3:'휴대폰 안에서만 분석',mq:['유튜브 안무','관절 33곳 분석','틀린 곳 다시 보기','거울 모드','느리게 반복','단체 안무 센터 따라가기','점수 그래프','구간 자르기'],android:'Android 곧 출시',score:'내 점수',chip:'무릎 더 굽히세요',
  howT:'3단계면 끝',howL:'찾고, 찍고, 바로 비교해요',
  s1:'유튜브에서 안무 고르기',s1d:'따라 할 안무를 검색해서 고르면 앱이 재생하며 원본으로 녹화해요. 갤러리 영상도 돼요.',
  s2:'내 춤 찍거나 불러오기',s2d:'같은 구간을 춘 내 영상을 찍거나 불러와요. 필요한 부분만 잘라서 비교할 수 있어요.',
@@ -193,7 +260,7 @@ ko:{h1a:'AI가 내 춤을',h1b:'원본과 비교해요',sub:'유튜브 안무와
  endA:'오늘 연습,',endB:'원본과 나란히',privacy:'개인정보 처리방침',contact:'문의하기',
  title:'Mirrostep - AI 커버댄스 연습'},
 en:{h1a:'AI compares your dance',h1b:'with the original',sub:'Put any YouTube choreography and your own take side by side. 33 joints are matched frame by frame, and you see exactly which move, beat and angle to fix.',
- appstore:'Download on the App Store',android:'Android coming soon',score:'Your score',chip:'Bend your knee more',
+ appstore:'Download on the App Store',eyebrow:'AI pose analysis · on-device',st1:'joints compared every frame',st2:'steps to your result',st3:'analyzed on your phone',mq:['YouTube choreography','33-joint analysis','Replay your misses','Mirror mode','Slow loops','Follow the center in group dances','Score chart','Trim any section'],android:'Android coming soon',score:'Your score',chip:'Bend your knee more',
  howT:'Three easy steps',howL:'Find it, film it, compare',
  s1:'Pick a dance on YouTube',s1d:'Search the choreography and the app records it as you play it. Videos from your gallery work too.',
  s2:'Film or load your take',s2d:'Record yourself dancing the same part, or load a video. Trim it to just the section you want.',
@@ -215,7 +282,7 @@ en:{h1a:'AI compares your dance',h1b:'with the original',sub:'Put any YouTube ch
  endA:'Practice today,',endB:'side by side with the original',privacy:'Privacy policy',contact:'Contact',
  title:'Mirrostep - AI cover dance practice'},
 ja:{h1a:'AIがあなたのダンスを',h1b:'お手本と比較',sub:'YouTubeの振付と自分のダンスを並べて、33か所の関節をフレームごとにチェック。ズレた動きやリズム、直し方まですぐにわかります。',
- appstore:'App Storeでダウンロード',android:'Android版は近日公開',score:'スコア',chip:'膝をもっと曲げて',
+ appstore:'App Storeでダウンロード',eyebrow:'AI姿勢分析 · オンデバイス',st1:'関節をフレームごとに比較',st2:'ステップですぐ結果',st3:'スマホの中だけで分析',mq:['YouTubeの振付','33か所の関節分析','ミスを見直す','ミラーモード','スローリピート','グループのセンターを追う','スコアグラフ','区間カット'],android:'Android版は近日公開',score:'スコア',chip:'膝をもっと曲げて',
  howT:'3ステップで完了',howL:'探して、撮って、すぐ比較',
  s1:'YouTubeで振付を選ぶ',s1d:'振付を検索して選ぶと、アプリが再生しながらお手本として録画します。ギャラリーの動画もOK。',
  s2:'自分のダンスを撮る・読み込む',s2d:'同じ部分を踊った動画を撮るか読み込みます。必要な部分だけ切り出して比較できます。',
@@ -238,6 +305,7 @@ ja:{h1a:'AIがあなたのダンスを',h1b:'お手本と比較',sub:'YouTubeの
  title:'Mirrostep - AIカバーダンス練習'}};
 function set(l){
  const t=T[l]; document.documentElement.lang=l; document.title=t.title;
+ document.getElementById('mq').innerHTML=[...t.mq,...t.mq].map(x=>`<span>${x}</span>`).join('');
  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t; if(k=='appstore'&&e.querySelector('svg')) e.querySelector('span').textContent=t[k]; else e.textContent=t[k]});
  document.querySelectorAll('[data-img]').forEach(e=>e.src=`assets/${l}-s${e.dataset.img}.jpg`);
  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
@@ -248,6 +316,14 @@ let l=new URLSearchParams(location.search).get('lang');
 try{l=l||localStorage.getItem('lang')}catch(_){}
 l=l||((navigator.language||'ko').slice(0,2));
 set(T[l]?l:'en');
+// spotlight cards
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+// sticky header border
+const hd=document.querySelector('header');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
+// reveal + count-up
+const count=el=>{const n=+el.dataset.count,suf=el.dataset.suffix||'';let t0;const f=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
