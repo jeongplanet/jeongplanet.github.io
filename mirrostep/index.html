@@ -170,6 +170,31 @@ header.scrolled{border-bottom-color:var(--line)}
 .psh .dev .ph:before{content:"";position:absolute;left:50%;top:18px;width:78px;height:22px;border-radius:999px;background:#000;transform:translateX(-50%);z-index:2}
 .psh .dev .ph img{object-position:50% 0}
 @media (prefers-reduced-motion:reduce){#beams{display:none}.psh{height:auto}.psh .stick{position:static;height:auto;padding:72px 0}.psh .dev{transform:none!important}}
+
+/* 21st: Phone Mockups 1 (solaceui) - auto-rotating iPhone carousel, ported */
+.art{display:flex;flex-direction:column;align-items:center}
+.art .neon{position:absolute;inset:-6% -14% auto;width:128%;max-width:none;opacity:.55;filter:blur(2px) saturate(1.2);z-index:0;animation:float 9s ease-in-out infinite}
+.iph{position:relative;z-index:1;width:min(300px,70vw);aspect-ratio:9/19.5;border-radius:48px;padding:11px;
+ background:linear-gradient(145deg,#5b6075,#1a1b25 35%,#0c0d13 60%,#3a3d50);box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset,0 50px 100px rgba(0,0,0,.6),0 0 90px rgba(94,242,230,.22);animation:float 7s ease-in-out infinite}
+.iph i{position:absolute;width:3px;border-radius:2px;background:#3a3d50}
+.iph .btn-l1{left:-3px;top:18%;height:30px}.iph .btn-l2{left:-3px;top:27%;height:52px}.iph .btn-r{right:-3px;top:24%;height:70px}
+.iph .glass{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#0d0e12}
+.iph .island{position:absolute;left:50%;top:10px;width:86px;height:25px;border-radius:999px;background:#000;transform:translateX(-50%);z-index:3}
+.iph .screens img{-webkit-mask-image:none;mask-image:none;animation:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.iph .screens img.on{opacity:1;transform:none}
+.art .badge{z-index:2}
+.badge.s{left:-4%;bottom:26%}.badge.c{right:-6%;top:30%}
+.tour{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:22px;max-width:100%}
+.tour .nav{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.tour .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tour .tabs::-webkit-scrollbar{display:none}
+.tour .tabs button{flex:none;border:0;background:none;color:var(--dim);font:600 13px/1 inherit;padding:8px 12px;border-radius:999px;cursor:pointer;position:relative;overflow:hidden}
+.tour .tabs button.on{color:#0b0a26;background:linear-gradient(90deg,#9ff3ff,#c9b3ff)}
+.tour .tabs button.on:after{content:"";position:absolute;left:0;bottom:0;height:2px;background:rgba(11,10,38,.45);animation:prog var(--dur,3.6s) linear forwards}
+.art:hover .tabs button.on:after{animation-play-state:paused}
+@keyframes prog{from{width:0}to{width:100%}}
+.scan{display:none}
+@media (max-width:820px){.badge.s{left:0}.badge.c{right:0}}
 </style>
 </head>
 <body>
@@ -195,10 +220,22 @@ header.scrolled{border-bottom-color:var(--line)}
   </div>
  </div>
  <div class="art">
-  <img src="assets/hero.jpg" alt="">
-  <div class="scan"></div>
+  <img class="neon" src="assets/hero.jpg" alt="">
+  <div class="iph" id="iph" aria-roledescription="carousel">
+   <i class="btn-l1"></i><i class="btn-l2"></i><i class="btn-r"></i>
+   <div class="glass"><div class="island"></div>
+    <div class="screens">
+     <img data-img="1" alt=""><img data-img="2" alt=""><img data-img="3" alt="" style="object-position:50% 62%"><img data-img="4" alt=""><img data-img="5" alt="">
+    </div>
+   </div>
+  </div>
   <div class="badge s"><small data-t="score"></small><b>76</b></div>
   <div class="badge c" data-t="chip"></div>
+  <div class="tour">
+   <button class="nav" data-d="-1" aria-label="Previous">‹</button>
+   <div class="tabs"><button data-t="t1"></button><button data-t="t2"></button><button data-t="t3"></button><button data-t="t4"></button><button data-t="t5"></button></div>
+   <button class="nav" data-d="1" aria-label="Next">›</button>
+  </div>
  </div>
 </div>
 
@@ -208,14 +245,6 @@ header.scrolled{border-bottom-color:var(--line)}
  <div class="card stat"><b class="g" data-count="100" data-suffix="%">0</b><span data-t="st3"></span></div>
 </div>
 <div class="marquee"><div class="track" id="mq"></div></div>
-
-<section class="psh" id="showcase">
- <div class="stick">
-  <h2><span data-t="pshA"></span><br><span class="g" data-t="pshB"></span></h2>
-  <p class="lead" data-t="pshL"></p>
-  <div class="dev"><div class="ph"><img data-img="2" alt=""></div></div>
- </div>
-</section>
 
 <section id="how">
  <div class="wrap">
@@ -268,7 +297,7 @@ header.scrolled{border-bottom-color:var(--line)}
 <script>
 const T={
 ko:{h1a:'AI가 내 춤을',h1b:'원본과 비교해요',sub:'유튜브 안무와 내 춤을 나란히 놓고, 관절 33곳을 프레임마다 맞춰 봐요. 틀린 동작과 박자, 고칠 방법까지 바로 알려 줘요.',
- appstore:'App Store에서 받기',eyebrow:'AI 자세 분석 · 온디바이스',pshA:'원본과 내 춤,',pshB:'한 화면에 나란히',pshL:'관절 하나하나 어긋난 곳을 빨간 점으로 짚어 줘요',st1:'관절을 프레임마다 비교',st2:'단계면 바로 결과',st3:'휴대폰 안에서만 분석',mq:['유튜브 안무','관절 33곳 분석','틀린 곳 다시 보기','거울 모드','느리게 반복','단체 안무 센터 따라가기','점수 그래프','구간 자르기'],android:'Android 곧 출시',score:'내 점수',chip:'무릎 더 굽히세요',
+ appstore:'App Store에서 받기',eyebrow:'AI 자세 분석 · 온디바이스',t1:'홈',t2:'비교 결과',t3:'고칠 동작',t4:'거울 모드',t5:'기록',pshA:'원본과 내 춤,',pshB:'한 화면에 나란히',pshL:'관절 하나하나 어긋난 곳을 빨간 점으로 짚어 줘요',st1:'관절을 프레임마다 비교',st2:'단계면 바로 결과',st3:'휴대폰 안에서만 분석',mq:['유튜브 안무','관절 33곳 분석','틀린 곳 다시 보기','거울 모드','느리게 반복','단체 안무 센터 따라가기','점수 그래프','구간 자르기'],android:'Android 곧 출시',score:'내 점수',chip:'무릎 더 굽히세요',
  howT:'3단계면 끝',howL:'찾고, 찍고, 바로 비교해요',
  s1:'유튜브에서 안무 고르기',s1d:'따라 할 안무를 검색해서 고르면 앱이 재생하며 원본으로 녹화해요. 갤러리 영상도 돼요.',
  s2:'내 춤 찍거나 불러오기',s2d:'같은 구간을 춘 내 영상을 찍거나 불러와요. 필요한 부분만 잘라서 비교할 수 있어요.',
@@ -290,7 +319,7 @@ ko:{h1a:'AI가 내 춤을',h1b:'원본과 비교해요',sub:'유튜브 안무와
  endA:'오늘 연습,',endB:'원본과 나란히',privacy:'개인정보 처리방침',contact:'문의하기',
  title:'Mirrostep - AI 커버댄스 연습'},
 en:{h1a:'AI compares your dance',h1b:'with the original',sub:'Put any YouTube choreography and your own take side by side. 33 joints are matched frame by frame, and you see exactly which move, beat and angle to fix.',
- appstore:'Download on the App Store',eyebrow:'AI pose analysis · on-device',pshA:'The original and you,',pshB:'side by side',pshL:'Every off joint gets a red dot',st1:'joints compared every frame',st2:'steps to your result',st3:'analyzed on your phone',mq:['YouTube choreography','33-joint analysis','Replay your misses','Mirror mode','Slow loops','Follow the center in group dances','Score chart','Trim any section'],android:'Android coming soon',score:'Your score',chip:'Bend your knee more',
+ appstore:'Download on the App Store',eyebrow:'AI pose analysis · on-device',t1:'Home',t2:'Result',t3:'Fix tips',t4:'Mirror',t5:'History',pshA:'The original and you,',pshB:'side by side',pshL:'Every off joint gets a red dot',st1:'joints compared every frame',st2:'steps to your result',st3:'analyzed on your phone',mq:['YouTube choreography','33-joint analysis','Replay your misses','Mirror mode','Slow loops','Follow the center in group dances','Score chart','Trim any section'],android:'Android coming soon',score:'Your score',chip:'Bend your knee more',
  howT:'Three easy steps',howL:'Find it, film it, compare',
  s1:'Pick a dance on YouTube',s1d:'Search the choreography and the app records it as you play it. Videos from your gallery work too.',
  s2:'Film or load your take',s2d:'Record yourself dancing the same part, or load a video. Trim it to just the section you want.',
@@ -312,7 +341,7 @@ en:{h1a:'AI compares your dance',h1b:'with the original',sub:'Put any YouTube ch
  endA:'Practice today,',endB:'side by side with the original',privacy:'Privacy policy',contact:'Contact',
  title:'Mirrostep - AI cover dance practice'},
 ja:{h1a:'AIがあなたのダンスを',h1b:'お手本と比較',sub:'YouTubeの振付と自分のダンスを並べて、33か所の関節をフレームごとにチェック。ズレた動きやリズム、直し方まですぐにわかります。',
- appstore:'App Storeでダウンロード',eyebrow:'AI姿勢分析 · オンデバイス',pshA:'お手本とあなたを',pshB:'ひとつの画面で',pshL:'ズレた関節をひとつずつ赤い点で表示',st1:'関節をフレームごとに比較',st2:'ステップですぐ結果',st3:'スマホの中だけで分析',mq:['YouTubeの振付','33か所の関節分析','ミスを見直す','ミラーモード','スローリピート','グループのセンターを追う','スコアグラフ','区間カット'],android:'Android版は近日公開',score:'スコア',chip:'膝をもっと曲げて',
+ appstore:'App Storeでダウンロード',eyebrow:'AI姿勢分析 · オンデバイス',t1:'ホーム',t2:'比較結果',t3:'直し方',t4:'ミラー',t5:'記録',pshA:'お手本とあなたを',pshB:'ひとつの画面で',pshL:'ズレた関節をひとつずつ赤い点で表示',st1:'関節をフレームごとに比較',st2:'ステップですぐ結果',st3:'スマホの中だけで分析',mq:['YouTubeの振付','33か所の関節分析','ミスを見直す','ミラーモード','スローリピート','グループのセンターを追う','スコアグラフ','区間カット'],android:'Android版は近日公開',score:'スコア',chip:'膝をもっと曲げて',
  howT:'3ステップで完了',howL:'探して、撮って、すぐ比較',
  s1:'YouTubeで振付を選ぶ',s1d:'振付を検索して選ぶと、アプリが再生しながらお手本として録画します。ギャラリーの動画もOK。',
  s2:'自分のダンスを撮る・読み込む',s2d:'同じ部分を踊った動画を撮るか読み込みます。必要な部分だけ切り出して比較できます。',
@@ -363,8 +392,17 @@ const glow=(mx,my)=>document.querySelectorAll('.card').forEach(c=>{const r=c.get
  const cx=r.left+r.width/2,cy=r.top+r.height/2,t=Math.atan2(my-cy,mx-cx)*180/Math.PI+90,cur=parseFloat(c.style.getPropertyValue('--start'))||0;
  c.style.setProperty('--start',cur+((t-cur+540)%360-180))});
 if(!still)document.body.addEventListener('pointermove',e=>glow(e.clientX,e.clientY),{passive:true});
+// 21st Phone Mockups 1, ported: auto-rotating app tour (pauses on hover, tabs and arrows)
+(()=>{const imgs=[...document.querySelectorAll('#iph .screens img')],tabs=[...document.querySelectorAll('.tour .tabs button')],art=document.querySelector('.art'),DUR=3600;
+ let i=0,timer=null,paused=false;
+ const show=n=>{i=(n+imgs.length)%imgs.length;imgs.forEach((m,k)=>m.classList.toggle('on',k==i));tabs.forEach((t,k)=>{t.classList.remove('on');if(k==i){void t.offsetWidth;t.classList.add('on');const bar=t.parentElement;bar.scrollTo({left:t.offsetLeft-bar.clientWidth/2+t.clientWidth/2,behavior:'smooth'})}})};
+ const loop=()=>{clearInterval(timer);if(!still&&!paused)timer=setInterval(()=>show(i+1),DUR)};
+ tabs.forEach((t,k)=>t.onclick=()=>{show(k);loop()});
+ document.querySelectorAll('.tour .nav').forEach(b=>b.onclick=()=>{show(i+ +b.dataset.d);loop()});
+ art.addEventListener('pointerenter',()=>{paused=true;clearInterval(timer)});art.addEventListener('pointerleave',()=>{paused=false;loop()});
+ show(0);loop()})();
 // 21st Phone Scroll Hero, ported: phone starts tilted back and flattens/climbs as the section scrolls
-(()=>{const s=document.getElementById('showcase'),d=s.querySelector('.dev');if(still)return;
+(()=>{const s=document.getElementById('showcase');if(!s||still)return;const d=s.querySelector('.dev');
  const up=()=>{const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));
   d.style.transform=`translateY(${(1-p)*18}%) rotateX(${22*(1-p)}deg) scale(${.92+.08*p})`};
  up();addEventListener('scroll',()=>requestAnimationFrame(up),{passive:true})})();
